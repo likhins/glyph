@@ -24,7 +24,7 @@ import dev.glyph.haptics.HapticEngine
 import dev.glyph.ui.nav.GlyphMode
 import dev.glyph.ui.nav.ModePills
 import dev.glyph.ui.nav.NavViewModel
-import dev.glyph.ui.preview.ComponentBench
+import dev.glyph.ui.ratio.RatioScreen
 import dev.glyph.ui.theme.GlyphTheme
 
 class MainActivity : ComponentActivity() {
@@ -59,7 +59,7 @@ private fun GlyphApp(nav: NavViewModel = viewModel()) {
             modifier = Modifier.padding(16.dp),
         )
         if (state.mode == GlyphMode.RATIO) {
-            ComponentBench(haptics, Modifier.padding(horizontal = 16.dp))
+            RatioScreen(haptics, Modifier.weight(1f))
         } else {
             Text(
                 text = "Nothing on this bench yet.",
