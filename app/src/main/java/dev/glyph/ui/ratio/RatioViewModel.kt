@@ -8,6 +8,7 @@ import dev.glyph.data.persistedState
 import dev.glyph.domain.ratio.*
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import org.json.JSONObject
 import java.util.UUID
 
 data class RatioUiState(
@@ -43,6 +44,10 @@ class RatioViewModel(app: Application) : AndroidViewModel(app) {
         DataStoreSheetStore(app), "ratio", sample(), ::encodeRatio, ::decodeRatio,
     )
     val state = _state.asStateFlow()
+
+    fun load(data: String) {
+        runCatching { decodeRatio(JSONObject(data)) }.onSuccess { _state.value = it }
+    }
 
     fun select(id: String) = _state.update { it.copy(selectedId = id) }
 

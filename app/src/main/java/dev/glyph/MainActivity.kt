@@ -5,7 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -23,6 +30,12 @@ import dev.glyph.haptics.AndroidHapticEngine
 import dev.glyph.haptics.HapticEngine
 import dev.glyph.ui.caliper.CaliperScreen
 import dev.glyph.ui.frame.FrameScreen
+import dev.glyph.ui.frame.FrameViewModel
+import dev.glyph.ui.frame.encodeFrame
+import dev.glyph.ui.library.LibrarySheet
+import dev.glyph.ui.library.SheetKind
+import dev.glyph.ui.ratio.RatioViewModel
+import dev.glyph.ui.ratio.encodeRatio
 import dev.glyph.ui.nav.GlyphMode
 import dev.glyph.ui.nav.ModePills
 import dev.glyph.ui.nav.NavViewModel
@@ -43,6 +56,22 @@ private fun GlyphApp(nav: NavViewModel = viewModel()) {
     val context = LocalContext.current.applicationContext
     val haptics: HapticEngine = remember(context) { AndroidHapticEngine(context) }
 
+    var showLibrary by remember { mutableStateOf(false) }
+    val ratio: RatioViewModel = viewModel()
+    val frame: FrameViewModel = viewModel()
+    if (showLibrary) {
+        val isRatio = state.mode == GlyphMode.RATIO
+        LibrarySheet(
+            kind = if (isRatio) SheetKind.RATIO else SheetKind.FRAME,
+            current = {
+                if (isRatio) encodeRatio(ratio.state.value).toString()
+                else encodeFrame(frame.state.value).toString()
+            },
+            onLoad = { if (isRatio) ratio.load(it) else frame.load(it) },
+            onDismiss = { showLibrary = false },
+        )
+    }
+
     Column(
         Modifier.fillMaxSize().background(GlyphTheme.colors.background).safeDrawingPadding(),
     ) {
@@ -54,12 +83,22 @@ private fun GlyphApp(nav: NavViewModel = viewModel()) {
             },
         )
         HorizontalDivider(thickness = 1.dp, color = GlyphTheme.colors.outline)
-        Text(
-            text = state.mode.title,
-            style = GlyphTheme.type.modeHeader,
-            color = GlyphTheme.colors.onBackground,
-            modifier = Modifier.padding(16.dp),
-        )
+        Row(
+            Modifier.fillMaxWidth().padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = state.mode.title,
+                style = GlyphTheme.type.modeHeader,
+                color = GlyphTheme.colors.onBackground,
+            )
+            if (state.mode != GlyphMode.CALIPER) {
+                OutlinedButton(onClick = { showLibrary = true }) {
+                    Text("Sheets", style = GlyphTheme.type.label)
+                }
+            }
+        }
         val content = Modifier.weight(1f)
         when (state.mode) {
             GlyphMode.RATIO -> RatioScreen(haptics, content)
