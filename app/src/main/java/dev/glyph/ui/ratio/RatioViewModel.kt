@@ -1,8 +1,11 @@
 package dev.glyph.ui.ratio
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import dev.glyph.data.DataStoreSheetStore
+import dev.glyph.data.persistedState
 import dev.glyph.domain.ratio.*
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import java.util.UUID
@@ -22,6 +25,7 @@ data class RatioUiState(
         }
 }
 
+/** Shown only on first launch; an emptied sheet stays empty. */
 private fun sample() = RatioUiState(
     sheet = RatioSheet(
         listOf(
@@ -34,8 +38,10 @@ private fun sample() = RatioUiState(
     selectedId = "flour",
 )
 
-class RatioViewModel : ViewModel() {
-    private val _state = MutableStateFlow(sample())
+class RatioViewModel(app: Application) : AndroidViewModel(app) {
+    private val _state = viewModelScope.persistedState(
+        DataStoreSheetStore(app), "ratio", sample(), ::encodeRatio, ::decodeRatio,
+    )
     val state = _state.asStateFlow()
 
     fun select(id: String) = _state.update { it.copy(selectedId = id) }

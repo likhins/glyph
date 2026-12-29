@@ -21,6 +21,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.glyph.haptics.AndroidHapticEngine
 import dev.glyph.haptics.HapticEngine
+import dev.glyph.ui.caliper.CaliperScreen
+import dev.glyph.ui.frame.FrameScreen
 import dev.glyph.ui.nav.GlyphMode
 import dev.glyph.ui.nav.ModePills
 import dev.glyph.ui.nav.NavViewModel
@@ -58,15 +60,11 @@ private fun GlyphApp(nav: NavViewModel = viewModel()) {
             color = GlyphTheme.colors.onBackground,
             modifier = Modifier.padding(16.dp),
         )
-        if (state.mode == GlyphMode.RATIO) {
-            RatioScreen(haptics, Modifier.weight(1f))
-        } else {
-            Text(
-                text = "Nothing on this bench yet.",
-                style = GlyphTheme.type.emptyState,
-                color = GlyphTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+        val content = Modifier.weight(1f)
+        when (state.mode) {
+            GlyphMode.RATIO -> RatioScreen(haptics, content)
+            GlyphMode.FRAME -> FrameScreen(haptics, content)
+            GlyphMode.CALIPER -> CaliperScreen(haptics, content)
         }
     }
 }
