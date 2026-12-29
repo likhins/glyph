@@ -26,3 +26,10 @@ jobs:
 
       - name: Assemble debug APK & run unit tests
         run: gradle testDebugUnitTest assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: glyph-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
