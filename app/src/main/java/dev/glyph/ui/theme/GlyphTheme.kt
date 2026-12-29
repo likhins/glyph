@@ -45,8 +45,9 @@ fun GlyphTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () ->
     val typography = Typography(
         headlineMedium = type.modeHeader,
         titleLarge = type.sheetTitle,
-        bodyLarge = type.emptyState,
-        bodyMedium = type.value,
+        bodyLarge = type.body,
+        bodyMedium = type.body,
+        labelLarge = type.label,
         labelSmall = type.microLabel,
     )
     CompositionLocalProvider(LocalGlyphColors provides c, LocalGlyphType provides type) {

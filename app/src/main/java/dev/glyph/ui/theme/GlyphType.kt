@@ -8,9 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.glyph.R
 
-val GeistSerif = FontFamily(
-    Font(R.font.geist_serif_regular, FontWeight.Normal),
-)
+val GeistSerif = FontFamily(Font(R.font.geist_serif_regular, FontWeight.Normal))
 
 val GeistSans = FontFamily(
     Font(R.font.geist_sans_regular, FontWeight.Normal),
@@ -23,10 +21,10 @@ val GeistMono = FontFamily(
     Font(R.font.geist_mono_semibold, FontWeight.SemiBold),
 )
 
-private fun serif(size: Int, weight: FontWeight = FontWeight.Normal) =
-    TextStyle(fontFamily = GeistSerif, fontWeight = weight, fontSize = size.sp)
+private fun serif(size: Int) =
+    TextStyle(fontFamily = GeistSerif, fontWeight = FontWeight.Normal, fontSize = size.sp)
 
-private fun sans(size: Int, weight: FontWeight = FontWeight.Normal) =
+private fun sans(size: Int, weight: FontWeight) =
     TextStyle(fontFamily = GeistSans, fontWeight = weight, fontSize = size.sp)
 
 private fun mono(size: Int, weight: FontWeight, tracking: Float = 0f) = TextStyle(
@@ -39,9 +37,9 @@ private fun mono(size: Int, weight: FontWeight, tracking: Float = 0f) = TextStyl
 
 @Immutable
 data class GlyphType(
-    val modeHeader: TextStyle = serif(28, FontWeight.Normal),
-    val sheetTitle: TextStyle = serif(20, FontWeight.Normal),
-    val emptyState: TextStyle = serif(16, FontWeight.Normal),
+    val modeHeader: TextStyle = serif(28),
+    val sheetTitle: TextStyle = serif(20),
+    val emptyState: TextStyle = serif(16),
     val body: TextStyle = sans(14, FontWeight.Normal),
     val label: TextStyle = sans(13, FontWeight.Medium),
     val numeral: TextStyle = mono(32, FontWeight.SemiBold),
